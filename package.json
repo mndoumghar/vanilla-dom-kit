@@ -6,6 +6,16 @@
   "exports": {
     ".": "./src/index.js"
   },
+  "keywords": [
+    "vanilla-javascript",
+    "dom",
+    "dom-manipulation",
+    "dom-utilities",
+    "javascript",
+    "browser",
+    "frontend",
+    "lightweight"
+  ],
   "devDependencies": {
     "jsdom": "^31.0.1",
     "vite": "^8.3.8",
