@@ -1,40 +1,27 @@
 # vanilla-dom-kit
 
-A small set of DOM helpers for projects built with plain JavaScript.
+Lightweight DOM helpers for projects built with plain JavaScript. Work with regular browser DOM elements—without a component system, virtual DOM, or framework dependency.
 
-It keeps a few common operations — creating elements, adding or replacing children, and toggling visibility — in one place. There is no component system or virtual DOM; the helpers work with regular browser DOM elements.
+## Installation
 
-## What's included
-
-- `h()` creates an HTML element and applies attributes, classes, datasets, event listeners, and text.
-- `appendChildren()` adds one child or an array of children.
-- `setChildren()` replaces an element's current contents.
-- `clear()` removes all child nodes.
-- `show()` and `hide()` toggle the element's `hidden` property.
-
-## Usage
-
-To use the current source, clone the repository:
+Install the package from npm:
 
 ```bash
-git clone https://github.com/mndoumghar/vanilla-dom-kit.git
-cd vanilla-dom-kit
-npm install
+npm install vanilla-dom-kit
 ```
 
-Import the helpers from the source entry point:
+## Quick start
+
+Import the helpers directly from the package:
 
 ```js
-import {
-  h,
-  appendChildren,
-  setChildren,
-  clear,
-  show,
-  hide,
-} from "./src/index.js";
+import { h, appendChildren, hide, show } from "vanilla-dom-kit";
 
 const app = document.querySelector("#app");
+
+if (!app) {
+  throw new Error('Could not find the "#app" element.');
+}
 
 const message = h("p", {
   className: "message",
@@ -46,16 +33,22 @@ const button = h(
   {
     type: "button",
     onClick: () => {
-      message.textContent = "Button clicked.";
+      if (message.hidden) {
+        show(message);
+        button.textContent = "Hide message";
+      } else {
+        hide(message);
+        button.textContent = "Show message";
+      }
     },
   },
-  "Click me",
+  "Hide message",
 );
 
 appendChildren(app, [message, button]);
 ```
 
-The `h()` helper returns a regular DOM element, so you can keep using native properties and methods such as `textContent`, `classList`, and `addEventListener`.
+The helpers return and operate on native DOM elements. You can continue using browser APIs such as `textContent`, `classList`, and `addEventListener`.
 
 ## API
 
@@ -132,9 +125,11 @@ show(message);
 
 ## Development
 
-Install the development dependencies and run the test suite:
+Clone the repository and install the development dependencies:
 
 ```bash
+git clone https://github.com/mndoumghar/vanilla-dom-kit.git
+cd vanilla-dom-kit
 npm install
 npm test
 ```
@@ -149,10 +144,13 @@ src/
   element.js     Element creation
   children.js    Child management
   visibility.js  Visibility helpers
+
 tests/
   element.test.js
   children.test.js
   visibility.test.js
 ```
+
+## Requirements
 
 The helpers expect a browser DOM, including `document` and `Node`.
